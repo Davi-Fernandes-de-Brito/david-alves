@@ -1,0 +1,65 @@
+:root {
+  /* IDENTIDADE: exatamente três cores. Tudo o mais é transparência dessas três.
+     verde-petróleo = fundos escuros, texto sobre claro, botões
+     linho          = fundos claros, texto sobre escuro, botões sobre escuro
+     cobre          = único destaque: linhas, ícones, hover e sublinhados
+                      (sobre petróleo também em texto; sobre linho só em traços, nunca em texto) */
+  --c-petrol: #1f3537;
+  --c-linen: #efe8db;
+  --c-copper: #c98f66;
+  /* Variações de transparência, para texto secundário e bordas */
+  --linen-76: color-mix(in srgb, var(--c-linen) 76%, transparent);
+  --petrol-76: color-mix(in srgb, var(--c-petrol) 76%, transparent);
+  --c-mist: var(--linen-76);
+  --c-mineral: var(--petrol-76);
+
+  /* Tipografia */
+  --f-serif: 'Cormorant Garamond', 'Cormorant', 'Iowan Old Style', Georgia, serif;
+  --f-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --fs-micro: 0.6875rem;
+  --fs-small: 0.8125rem;
+  --fs-body: clamp(1rem, 0.95rem + 0.18vw, 1.0625rem);
+  --fs-lead: clamp(1.08rem, 1rem + 0.45vw, 1.375rem);
+  --fs-h3: clamp(1.5rem, 1.25rem + 1vw, 2.1rem);
+  --fs-h2: clamp(2.2rem, 1.2rem + 3.6vw, 4.2rem);
+  --fs-display: clamp(2.7rem, 1.1rem + 5.8vw, 6.4rem);
+
+  /* Escala de espaçamento (base 8) */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
+  --sp-4: 2.5rem;
+  --sp-5: 4rem;
+  --sp-6: clamp(4.25rem, 3rem + 7vw, 9.5rem);
+  --gutter: clamp(1.3rem, 4.2vw, 4.5rem);
+  --gap: clamp(1rem, 2vw, 2rem);
+  --max: 1440px;
+  --sheet: clamp(1.5rem, 3.5vw, 3rem); /* raio das camadas de seção */
+
+  /* Acabamento: raios e sombras compartilhados por todos os cartões */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+  --sh-dark: 0 26px 46px -32px rgba(31, 53, 55, 0.95);
+  --sh-light: 0 24px 44px -32px rgba(31, 53, 55, 0.55);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.2s;
+  --header-h: 4.75rem;
+
+}
+
+@media (max-width: 999px) {
+  :root { --header-h: 4.5rem; }
+}
+
+/* Temas de superfície: só linho e verde-petróleo. O tom "tint" é o linho com uma película de petróleo. */
+.theme-light { --bg: var(--c-linen); --bg-img: none; --fg: var(--c-petrol); --muted: var(--petrol-76); --accent: var(--c-petrol); --rule: var(--c-copper); --line: rgba(31, 53, 55, 0.2); --card: rgba(31, 53, 55, 0.045); --shadow: var(--sh-light); --btn: var(--c-petrol); --btn-fg: var(--c-linen); --btn-hover: var(--c-copper); --btn-hover-fg: var(--c-petrol); }
+.theme-tint { --bg: var(--c-linen); --bg-img: linear-gradient(rgba(31, 53, 55, 0.07), rgba(31, 53, 55, 0.07)); --fg: var(--c-petrol); --muted: var(--petrol-76); --accent: var(--c-petrol); --rule: var(--c-copper); --line: rgba(31, 53, 55, 0.22); --card: rgba(31, 53, 55, 0.05); --shadow: var(--sh-light); --btn: var(--c-petrol); --btn-fg: var(--c-linen); --btn-hover: var(--c-copper); --btn-hover-fg: var(--c-petrol); }
+.theme-petrol { --bg: var(--c-petrol); --bg-img: none; --fg: var(--c-linen); --muted: var(--linen-76); --accent: var(--c-copper); --rule: var(--c-copper); --line: rgba(239, 232, 219, 0.2); --card: rgba(239, 232, 219, 0.06); --shadow: var(--sh-dark); --btn: var(--c-linen); --btn-fg: var(--c-petrol); --btn-hover: var(--c-copper); --btn-hover-fg: var(--c-petrol); }
+
+/* Modo escuro (opcional). Superfícies claras viram petróleo; o tom "tint" e as seções petróleo ganham uma película de linho para manter o ritmo entre seções. */
+[data-theme='dark'] .theme-light, [data-theme='dark'] .theme-tint, [data-theme='dark'] .theme-petrol { --bg: var(--c-petrol); --fg: var(--c-linen); --muted: var(--linen-76); --accent: var(--c-copper); --rule: var(--c-copper); --line: rgba(239, 232, 219, 0.2); --card: rgba(239, 232, 219, 0.06); --shadow: var(--sh-dark); --btn: var(--c-linen); --btn-fg: var(--c-petrol); --btn-hover: var(--c-copper); --btn-hover-fg: var(--c-petrol); --bg-img: none; }
+[data-theme='dark'] .theme-tint { --bg-img: linear-gradient(rgba(239, 232, 219, 0.045), rgba(239, 232, 219, 0.045)); }
+[data-theme='dark'] .theme-petrol { --bg-img: linear-gradient(rgba(239, 232, 219, 0.025), rgba(239, 232, 219, 0.025)); }
